@@ -12,4 +12,4 @@ function removeHTMLComments(): Plugin {
   };
 }
 
-export default removeHTMLComments;
+export { removeHTMLComments };

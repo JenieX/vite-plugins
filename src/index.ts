@@ -1,5 +1,5 @@
-export { default as appendPrettierIgnore } from './append-prettier-ignore';
-export { default as formatHTML } from './format-html';
-export { default as indentScript } from './indent-script';
-export { default as removeHTMLComments } from './remove-html-comments';
-export { default as renameHTM } from './rename-html';
+export { appendPrettierIgnore } from './append-prettier-ignore';
+export { formatHTML } from './format-html';
+export { indentScript } from './indent-script';
+export { removeHTMLComments } from './remove-html-comments';
+export { renameHTML } from './rename-html';

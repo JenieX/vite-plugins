@@ -21,4 +21,4 @@ function appendPrettierIgnore(): Plugin {
   };
 }
 
-export default appendPrettierIgnore;
+export { appendPrettierIgnore };

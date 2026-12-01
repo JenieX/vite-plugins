@@ -22,4 +22,4 @@ function renameHTML(name: string): Plugin {
   };
 }
 
-export default renameHTML;
+export { renameHTML };

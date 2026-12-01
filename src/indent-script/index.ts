@@ -21,4 +21,4 @@ function indentScript(): Plugin {
   };
 }
 
-export default indentScript;
+export { indentScript };

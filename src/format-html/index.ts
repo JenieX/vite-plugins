@@ -26,4 +26,4 @@ function formatHTML(): Plugin {
   };
 }
 
-export default formatHTML;
+export { formatHTML };
