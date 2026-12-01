@@ -2,23 +2,25 @@ import { defineConfig } from 'vite';
 import { appendPrettierIgnore } from '@jeniex/vite-plugins';
 import path from 'node:path';
 
-export default defineConfig({
+const config = defineConfig({
   input: path.resolve(
     import.meta.dirname,
     'src/main.ts',
   ),
 
   build: {
-    minify: 'terser',
+    minify: false,
 
     rolldownOptions: {
       output: {
-        format: 'iife',
+        format: 'esm',
         entryFileNames: 'main.js',
       },
     },
   },
   plugins: [
-    appendPrettierIgnore(),
+    // appendPrettierIgnore(),
   ],
 });
+
+export default config;

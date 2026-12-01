@@ -4,7 +4,7 @@ import formatHTML from '@jeniex/vite-plugins/format-html';
 import { renameHTM } from '@jeniex/vite-plugins';
 import '@jeniex/inspect';
 
-export default defineConfig({
+const config = defineConfig({
   base: './',
 
   plugins: [
@@ -13,3 +13,5 @@ export default defineConfig({
     renameHTM('basic-example'),
   ],
 });
+
+export default config;
