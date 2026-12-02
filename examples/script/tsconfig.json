@@ -1,4 +1,6 @@
 {
+  "$schema": "file:///D:/projects/json-schemas/tsconfig.json",
+
   "compilerOptions": {
     "target": "esnext",
     "module": "esnext",

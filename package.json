@@ -14,11 +14,9 @@
   ],
   "scripts": {
     "build": "tsdown",
-    "dev": "tsdown --watch",
-    "example:basic:build": "pnpm --dir examples/basic build",
-    "example:basic:dev": "pnpm --dir examples/basic dev",
-    "example:script:build": "pnpm --dir examples/script build",
-    "example:script:dev": "pnpm --dir examples/script dev",
+    "develop": "start \"@jeniex/vite-plugins\" cmd /k tsdown --watch",
+    "example:basic": "pnpm --dir examples/basic build",
+    "example:script": "pnpm --dir examples/script build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

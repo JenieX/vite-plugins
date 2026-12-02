@@ -1,11 +1,14 @@
-function prepareMetadata(options: Record<string, string | string[]>) {
-  const name = 'ops';
+import path from 'node:path';
+
+function prepareMetadata(metadata: Record<string, string | string[]>) {
+  const name = path.basename(process.cwd());
 
   const namespace = 'https://github.com/JenieX/user-js-work';
+  delete metadata.$schema;
 
   return {
-    ...options,
     name,
+    ...metadata,
     namespace,
     author: 'JenieX',
     supportURL: `${namespace}/issues`,

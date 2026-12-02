@@ -1,11 +1,15 @@
 import JSON5 from 'json5';
 import MagicString from 'magic-string';
 import fsp from 'node:fs/promises';
+import path from 'node:path';
 import type { Plugin } from 'vite';
-import { prepareMetadata } from './prepare-metadata';
 import { createMetadataBlock } from './create-metadata-block';
+import { prepareMetadata } from './prepare-metadata';
 
-async function addMetadataBlock(metadataPath: string): Promise<Plugin> {
+async function addMetadataBlock(): Promise<Plugin> {
+  const metadataPath = path.resolve(process.cwd(), 'metadata.jsonc');
+  console.log({ metadataPath });
+
   const metadataString = await fsp.readFile(metadataPath, 'utf-8');
 
   const metadata = prepareMetadata(JSON5.parse(metadataString));
@@ -24,7 +28,7 @@ async function addMetadataBlock(metadataPath: string): Promise<Plugin> {
       async handler(code) {
         const instance = new MagicString(code);
 
-        instance.prepend(metadataBlock + '\n\n');
+        instance.prepend(metadataBlock);
 
         return {
           code: instance.toString(),

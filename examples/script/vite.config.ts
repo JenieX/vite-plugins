@@ -2,8 +2,6 @@ import { defineConfig } from 'vite';
 import { addMetadataBlock } from '@jeniex/vite-plugins';
 import path from 'node:path';
 
-const metadataPath = path.resolve(import.meta.dirname, 'metadata.jsonc');
-
 const config = defineConfig({
   input: path.resolve(import.meta.dirname, 'src/main.ts'),
 
@@ -17,7 +15,7 @@ const config = defineConfig({
       },
     },
   },
-  plugins: [addMetadataBlock(metadataPath)],
+  plugins: [addMetadataBlock()],
 });
 
 export default config;
