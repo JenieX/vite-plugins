@@ -4,33 +4,64 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { createMetadataBlock } from './create-metadata-block';
-import { project, prepareMetadata } from './prepare-metadata';
+import { developerTemplate } from './developer-template';
 import { existsFolderSync } from '@jeniex/utils/node';
+import { project, prepareMetadata } from './prepare-metadata';
+
+let watchingMetadata = false;
 
 async function addMetadataBlock(): Promise<Plugin> {
-  const metadataPath = path.resolve(process.cwd(), 'metadata.jsonc');
-  const metadataString = await fsp.readFile(metadataPath, 'utf-8');
-  const metadata = prepareMetadata(JSON5.parse(metadataString));
-
-  metadata.name = `jx-${metadata.name}`;
-  const metadataBlock = createMetadataBlock(metadata);
-
-  const distPath = path.resolve(process.cwd(), '../', 'dist');
-
-  if (!existsFolderSync(distPath)) {
-    await fsp.mkdir(distPath, { recursive: true });
-  }
-
-  await fsp.writeFile(path.join(distPath, `${project}.meta.js`), metadataBlock);
-
-  // await fsp.writeFile(path.join(distPath, `${project}.dev.js`), developerScript);
+  const metadataPath = path.resolve(process.cwd(), '../', 'metadata.jsonc');
 
   return {
     name: 'add-metadata-block',
     enforce: 'post',
+    async buildStart() {
+      if (!watchingMetadata) {
+        watchingMetadata = true;
+        this.addWatchFile(metadataPath);
+      }
+    },
     renderChunk: {
       order: 'post',
       async handler(code) {
+        const metadataString = await fsp.readFile(metadataPath, 'utf-8');
+        const metadata = prepareMetadata(JSON5.parse(metadataString));
+
+        metadata.name = `jx-${metadata.name}`;
+        const metadataBlock = createMetadataBlock(metadata);
+
+        const distPath = path.resolve(process.cwd(), '../', 'dist');
+
+        if (!existsFolderSync(distPath)) {
+          await fsp.mkdir(distPath, { recursive: true });
+        }
+
+        await fsp.writeFile(
+          path.join(distPath, `${project}.meta.js`),
+          metadataBlock,
+        );
+
+        metadata.name += '-dev';
+        metadata.version = '0.0.0';
+        delete metadata.updateURL;
+        delete metadata.downloadURL;
+        metadata.icon = metadata.icon.replace(
+          'violentmonkey',
+          'violentmonkey-beta',
+        );
+
+        const developerMetadataBlock = createMetadataBlock(metadata);
+        const developerCode = developerTemplate.replaceAll(
+          '{user-js}',
+          project,
+        );
+
+        await fsp.writeFile(
+          path.join(distPath, `${project}.dev.js`),
+          developerMetadataBlock + developerCode,
+        );
+
         const instance = new MagicString(code);
 
         instance.prepend(metadataBlock);
