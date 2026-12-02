@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@jeniex/utils':
+        specifier: ^1.4.2
+        version: 1.4.2
       json5:
         specifier: ^2.2.3
         version: 2.2.3
@@ -43,7 +46,7 @@ importers:
         specifier: ^8.3.8
         version: 8.3.8(@types/node@26.6.6)(terser@5.51.4)
 
-  examples/basic:
+  examples/html:
     dependencies:
       '@jeniex/vite-plugins':
         specifier: workspace:*
@@ -79,6 +82,9 @@ packages:
 
   '@jeniex/paint-console@0.0.4':
     resolution: {integrity: sha512-z6Amcmzt7cuvBW0dVYF+Gsdi9lOovGfcv3FBDKoGDxo1p4rxDNBUSMy6GFpO+WMHQKEhStidt8N3exgv58qtIQ==}
+
+  '@jeniex/utils@1.4.2':
+    resolution: {integrity: sha512-vDxaPkTuX6uCm8AA2Nxu0IS1Vyqm1KC3OHAI1iUCoq8joE+893XxuYKalIAZPGqrC/oEYiQPH7zQmWk7MD1XWg==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -827,6 +833,8 @@ snapshots:
       '@jeniex/paint-console': 0.0.4
 
   '@jeniex/paint-console@0.0.4': {}
+
+  '@jeniex/utils@1.4.2': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

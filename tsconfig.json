@@ -9,5 +9,11 @@
     "skipLibCheck": true,
     "noEmit": true,
     "verbatimModuleSyntax": true
-  }
+  },
+
+  "include": [
+    "./node_modules/@jeniex/utils/node/index.d.ts",
+    "src",
+    "tsdown.config.ts"
+  ]
 }

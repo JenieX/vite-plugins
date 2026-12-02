@@ -4,20 +4,25 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { createMetadataBlock } from './create-metadata-block';
-import { prepareMetadata } from './prepare-metadata';
+import { project, prepareMetadata } from './prepare-metadata';
+import { existsFolderSync } from '@jeniex/utils/node';
 
 async function addMetadataBlock(): Promise<Plugin> {
   const metadataPath = path.resolve(process.cwd(), 'metadata.jsonc');
-  console.log({ metadataPath });
-
   const metadataString = await fsp.readFile(metadataPath, 'utf-8');
-
   const metadata = prepareMetadata(JSON5.parse(metadataString));
 
   metadata.name = `jx-${metadata.name}`;
   const metadataBlock = createMetadataBlock(metadata);
 
-  // await fsp.writeFile(path.join(distPath, `${project}.meta.js`), metadataBlock);
+  const distPath = path.resolve(process.cwd(), '../', 'dist');
+
+  if (!existsFolderSync(distPath)) {
+    await fsp.mkdir(distPath, { recursive: true });
+  }
+
+  await fsp.writeFile(path.join(distPath, `${project}.meta.js`), metadataBlock);
+
   // await fsp.writeFile(path.join(distPath, `${project}.dev.js`), developerScript);
 
   return {

@@ -1,22 +1,22 @@
 import path from 'node:path';
 
-function prepareMetadata(metadata: Record<string, string | string[]>) {
-  const name = path.basename(process.cwd());
+const project = path.basename(process.cwd());
 
+function prepareMetadata(metadata: Record<string, string | string[]>) {
   const namespace = 'https://github.com/JenieX/user-js-work';
   delete metadata.$schema;
 
   return {
-    name,
+    name: project,
     ...metadata,
     namespace,
     author: 'JenieX',
     supportURL: `${namespace}/issues`,
-    homepageURL: `${namespace}/tree/main/${name}`,
-    updateURL: `${namespace}/raw/refs/heads/main/${name}/dist/${name}.meta.js`,
-    downloadURL: `${namespace}/raw/refs/heads/main/${name}/dist/${name}.user.js`,
+    homepageURL: `${namespace}/tree/main/${project}`,
+    updateURL: `${namespace}/raw/refs/heads/main/${project}/dist/${project}.meta.js`,
+    downloadURL: `${namespace}/raw/refs/heads/main/${project}/dist/${project}.user.js`,
     license: 'MIT',
   };
 }
 
-export { prepareMetadata };
+export { project, prepareMetadata };

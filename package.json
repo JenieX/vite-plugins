@@ -1,7 +1,7 @@
 {
   "$schema": "file:///D:/projects/json-schemas/package.json",
   "name": "@jeniex/vite-plugins",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "type": "module",
   "exports": {
     ".": {
@@ -15,11 +15,12 @@
   "scripts": {
     "build": "tsdown",
     "develop": "start \"@jeniex/vite-plugins\" cmd /k tsdown --watch",
-    "example:basic": "pnpm --dir examples/basic build",
-    "example:script": "pnpm --dir examples/script build",
+    "example:html": "pnpm --dir examples/basic build",
+    "example:script": "pnpm --filter script build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@jeniex/utils": "^1.4.2",
     "json5": "^2.2.3",
     "magic-string": "^1.4.5",
     "prettier": "^3.10.1"
