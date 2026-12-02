@@ -31,8 +31,7 @@
       "files": [
         ".prettierrc.json",
         "tsconfig.json",
-        "tsdown.config.ts",
-        "vite.config.ts"
+        "tsdown.config.ts"
       ],
       "options": {
         "printWidth": 35

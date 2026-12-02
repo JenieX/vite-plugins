@@ -22,12 +22,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "magic-string": "^1.4.5"
+    "json5": "^2.2.3",
+    "magic-string": "^1.4.5",
+    "prettier": "^3.10.1"
   },
   "devDependencies": {
     "@jeniex/inspect": "^1.0.1",
     "@types/node": "^26.6.6",
-    "prettier": "^3.10.1",
     "prettier-plugin-jsdoc": "^1.8.1",
     "prettier-plugin-pkg": "^0.22.1",
     "terser": "^5.51.4",

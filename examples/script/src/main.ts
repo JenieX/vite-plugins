@@ -5,3 +5,4 @@ async function main(): Promise<void> {
 main().catch((exception) => {
   alert((exception as Error).message);
 });
+ 

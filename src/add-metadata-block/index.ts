@@ -1,24 +1,38 @@
+import JSON5 from 'json5';
+import MagicString from 'magic-string';
+import fsp from 'node:fs/promises';
 import type { Plugin } from 'vite';
+import { prepareMetadata } from './prepare-metadata';
+import { createMetadataBlock } from './create-metadata-block';
 
-function addMetadataBlock(name: string): Plugin {
+async function addMetadataBlock(metadataPath: string): Promise<Plugin> {
+  const metadataString = await fsp.readFile(metadataPath, 'utf-8');
+
+  const metadata = prepareMetadata(JSON5.parse(metadataString));
+
+  metadata.name = `jx-${metadata.name}`;
+  const metadataBlock = createMetadataBlock(metadata);
+
+  // await fsp.writeFile(path.join(distPath, `${project}.meta.js`), metadataBlock);
+  // await fsp.writeFile(path.join(distPath, `${project}.dev.js`), developerScript);
+
   return {
     name: 'add-metadata-block',
-    generateBundle: {
+    enforce: 'post',
+    renderChunk: {
       order: 'post',
-      async handler(outputOptions, bundle) {
-        const indexHtml = bundle['index.html'];
-        if (!indexHtml || indexHtml.type !== 'asset') return;
+      async handler(code) {
+        const instance = new MagicString(code);
 
-        this.emitFile({
-          type: 'asset',
-          fileName: `${name}.html`,
-          source: indexHtml.source,
-        });
+        instance.prepend(metadataBlock + '\n\n');
 
-        delete bundle['index.html'];
+        return {
+          code: instance.toString(),
+          map: instance.generateMap({ hires: true }),
+        };
       },
     },
   };
 }
 
-export default addMetadataBlock;
+export { addMetadataBlock };
