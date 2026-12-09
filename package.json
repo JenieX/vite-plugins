@@ -1,7 +1,7 @@
 {
   "$schema": "file:///D:/projects/json-schemas/package.json",
   "name": "@jeniex/vite-plugins",
-  "version": "3.0.1",
+  "version": "4.0.0",
   "type": "module",
   "exports": {
     ".": {
@@ -26,6 +26,7 @@
     "prettier": "^3.10.1"
   },
   "devDependencies": {
+    "@jeniex/create-vite-config": "^0.0.2",
     "@jeniex/inspect": "^1.0.1",
     "@types/node": "^26.6.6",
     "prettier-plugin-jsdoc": "^1.8.1",

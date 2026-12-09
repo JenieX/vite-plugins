@@ -10,8 +10,13 @@ import { project, prepareMetadata } from './prepare-metadata';
 
 let watchingMetadata = false;
 
-async function addMetadataBlock(): Promise<Plugin> {
-  const metadataPath = path.resolve(process.cwd(), '../', 'metadata.jsonc');
+async function addMetadataBlock(root: string): Promise<Plugin> {
+  const nodeModulesPath = path.resolve(root, '../../', 'node_modules');
+  const standAlone = !existsFolderSync(nodeModulesPath);
+  // const standAlone = true;
+  // console.log({ standAlone });
+
+  const metadataPath = path.resolve(root, '../', 'metadata.jsonc');
 
   return {
     name: 'add-metadata-block',
@@ -37,30 +42,32 @@ async function addMetadataBlock(): Promise<Plugin> {
           await fsp.mkdir(distPath, { recursive: true });
         }
 
-        await fsp.writeFile(
-          path.join(distPath, `${project}.meta.js`),
-          metadataBlock,
-        );
+        if (!standAlone) {
+          await fsp.writeFile(
+            path.join(distPath, `${project}.meta.js`),
+            metadataBlock,
+          );
 
-        metadata.name += '-dev';
-        metadata.version = '0.0.0';
-        delete metadata.updateURL;
-        delete metadata.downloadURL;
-        metadata.icon = metadata.icon.replace(
-          'violentmonkey',
-          'violentmonkey-beta',
-        );
+          metadata.name += '-dev';
+          metadata.version = '0.0.0';
+          delete metadata.updateURL;
+          delete metadata.downloadURL;
+          metadata.icon = metadata.icon.replace(
+            'violentmonkey',
+            'violentmonkey-beta',
+          );
 
-        const developerMetadataBlock = createMetadataBlock(metadata);
-        const developerCode = developerTemplate.replaceAll(
-          '{user-js}',
-          project,
-        );
+          const developerMetadataBlock = createMetadataBlock(metadata);
+          const developerCode = developerTemplate.replaceAll(
+            '{user-js}',
+            project,
+          );
 
-        await fsp.writeFile(
-          path.join(distPath, `${project}.dev.js`),
-          developerMetadataBlock + developerCode,
-        );
+          await fsp.writeFile(
+            path.join(distPath, `${project}.dev.js`),
+            developerMetadataBlock + developerCode,
+          );
+        }
 
         const instance = new MagicString(code);
 

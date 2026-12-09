@@ -1,29 +1,24 @@
-import { defineConfig } from 'vite';
-import { addMetadataBlock } from '@jeniex/vite-plugins';
-import path from 'node:path';
+import '@jeniex/inspect';
+// import { addMetadataBlock } from '@jeniex/vite-plugins';
+import { createViteConfig } from '@jeniex/create-vite-config';
+import { defineConfig, type UserConfig, type Plugin } from 'vite';
 
-const script = path.basename(import.meta.dirname);
-const userJS = path.basename(path.resolve(import.meta.dirname, '..'));
+const config: UserConfig = {
+  ...createViteConfig(import.meta.dirname),
+};
 
-const config = defineConfig({
-  input: path.resolve(import.meta.dirname, 'src/main.ts'),
+// const plugins: Plugin[] = [];
 
-  build: {
-    sourcemap: true,
-    minify: false,
+// for (const plugin of config.plugins!) {
+//   const { name: pluginName } = (await plugin) as Plugin;
 
-    outDir: '../dist',
-    emptyOutDir: false,
+//   if (pluginName !== 'add-metadata-block') {
+//     plugins.push(plugin as Plugin);
+//   }
+// }
 
-    rolldownOptions: {
-      output: {
-        format: 'esm',
-        entryFileNames: `${script}.js`,
-        sourcemapBaseUrl: `http://localhost:1017/serve/${userJS}`,
-      },
-    },
-  },
-  plugins: [addMetadataBlock()],
-});
+// config.plugins = plugins;
 
-export default config;
+// config.plugins!.push(addMetadataBlock(import.meta.dirname));
+
+export default defineConfig(config);

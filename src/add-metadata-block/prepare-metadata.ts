@@ -3,7 +3,7 @@ import path from 'node:path';
 const project = path.basename(path.resolve(process.cwd(), '../'));
 
 function prepareMetadata(metadata: Record<string, string | string[]>) {
-  const namespace = 'https://github.com/JenieX/user-js-work';
+  const namespace = 'https://github.com/JenieX/user-js-orange';
   delete metadata.$schema;
 
   const { icon, ...remainingMetadata } = metadata;
